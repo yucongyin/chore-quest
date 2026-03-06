@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-quest-bg text-slate-100 font-quest antialiased;
+    min-height: 100dvh;
+  }
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-quest-surface; }
+  ::-webkit-scrollbar-thumb { @apply bg-quest-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-quest-accent; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm
+           transition-all duration-200 cursor-pointer border-0 outline-none;
+  }
+  .btn-primary {
+    @apply btn bg-quest-accent hover:bg-violet-600 text-white shadow-lg
+           hover:shadow-violet-500/30 active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-quest-card text-quest-muted hover:text-slate-100;
+  }
+  .btn-danger {
+    @apply btn bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300;
+  }
+  .card {
+    @apply bg-quest-card border border-quest-border rounded-xl;
+  }
+  .input {
+    @apply w-full bg-quest-surface border border-quest-border rounded-lg px-3 py-2
+           text-slate-100 placeholder-quest-muted text-sm
+           focus:outline-none focus:border-quest-accent focus:ring-1 focus:ring-quest-accent/50
+           transition-colors duration-200;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .tag-todo     { @apply badge bg-indigo-500/20 text-indigo-300 border border-indigo-500/30; }
+  .tag-progress { @apply badge bg-amber-500/20  text-amber-300  border border-amber-500/30; }
+  .tag-done     { @apply badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30; }
+  .tag-urgent   { @apply badge bg-red-500/20    text-red-300    border border-red-500/30; }
+  .tag-high     { @apply badge bg-orange-500/20 text-orange-300  border border-orange-500/30; }
+  .tag-medium   { @apply badge bg-yellow-500/20 text-yellow-300  border border-yellow-500/30; }
+  .tag-low      { @apply badge bg-green-500/20  text-green-300   border border-green-500/30; }
+}
